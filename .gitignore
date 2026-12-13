@@ -1,3 +1,5 @@
+# IDE
+.vscode/
 # Python-generated files
 __pycache__/
 *.py[oc]
@@ -10,5 +12,14 @@ wheels/
 .venv
 
 # Хранение данных
-data/
+data/?*
+!data/*.dvc
+
 tex/
+
+# Локальное хранилище DVC для ДЗ 3
+/.dvc-storage/
+
+# Пароли и ключи
+secrets/*
+.env

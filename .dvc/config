@@ -1,0 +1,7 @@
+[core]
+    remote = rustfs
+['remote "storage"']
+    url = ../.dvc-storage
+['remote "rustfs"']
+    url = s3://dvc/store
+    endpointurl = http://127.0.0.1:9000
