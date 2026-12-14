@@ -1,0 +1,24 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/circle_classifier/prepare.py
+    deps:
+    - path: data/raw.csv
+      hash: md5
+      md5: 8386911811d3aed225793cd241b47b59
+      size: 83103
+    - path: src/circle_classifier/prepare.py
+      hash: md5
+      md5: 0aea33d7c61b7bbfd46e5c0aa1fbfdb8
+      size: 841
+    params:
+      params.yaml:
+        prepare:
+          test_size: 0.2
+          seed: 42
+    outs:
+    - path: data/prepared
+      hash: md5
+      md5: 02d597c101f66a274c985f1c1b01f921.dir
+      size: 81465
+      nfiles: 2

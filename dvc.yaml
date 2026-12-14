@@ -1,0 +1,10 @@
+stages:
+  prepare:
+    cmd: python src/circle_classifier/prepare.py
+    deps:
+      - src/circle_classifier/prepare.py
+      - data/raw.csv
+    params:
+      - prepare
+    outs:
+      - data/prepared

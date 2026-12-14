@@ -10,8 +10,10 @@ requires-python = ">=3.12"
 dependencies = [
     "dvc[s3]>=3.67.1",
     "pandas>=3.0.6",
+    "pyyaml>=6.0.3",
     "requests>=2.34.2",
     "ruff>=0.17.0",
+    "torch>=2.15.0",
     "ty>=0.0.86",
 ]
 
@@ -54,3 +56,12 @@ exclude = ["build"]
 
 [tool.ty.environment]
 python-version = "3.12"
+
+# CPU-версия PyTorch
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
