@@ -1,0 +1,75 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/circle_classifier/prepare.py
+    deps:
+    - path: data/raw.csv
+      hash: md5
+      md5: 8386911811d3aed225793cd241b47b59
+      size: 83103
+    - path: src/circle_classifier/prepare.py
+      hash: md5
+      md5: 43227911e7b11a8212fd9b100e8cbe81
+      size: 842
+    params:
+      params.yaml:
+        prepare:
+          test_size: 0.2
+          seed: 42
+    outs:
+    - path: data/prepared
+      hash: md5
+      md5: 02d597c101f66a274c985f1c1b01f921.dir
+      size: 81465
+      nfiles: 2
+  train:
+    cmd: python src/circle_classifier/train.py
+    deps:
+    - path: data/prepared/train.csv
+      hash: md5
+      md5: b1a8ac7717b1d97a5a3b19f131d5f0a2
+      size: 65146
+    - path: src/circle_classifier/model.py
+      hash: md5
+      md5: 7f59e12002de1570df44d5c095edb8b1
+      size: 383
+    - path: src/circle_classifier/train.py
+      hash: md5
+      md5: 352ff1ed9039537f52f2601b3d13efb6
+      size: 1360
+    params:
+      params.yaml:
+        train:
+          hidden: 16
+          lr: 0.01
+          epochs: 200
+          seed: 42
+    outs:
+    - path: models/model.pt
+      hash: md5
+      md5: 9a391f8fc30b15d12528673678775bdb
+      size: 2633
+  evaluate:
+    cmd: python src/circle_classifier/evaluate.py
+    deps:
+    - path: data/prepared/test.csv
+      hash: md5
+      md5: f917ad5879fd4b854f9ac04b993f0505
+      size: 16319
+    - path: models/model.pt
+      hash: md5
+      md5: 9a391f8fc30b15d12528673678775bdb
+      size: 2633
+    - path: src/circle_classifier/evaluate.py
+      hash: md5
+      md5: ade39756c2f7a45ab9439bb950304dba
+      size: 1043
+    - path: src/circle_classifier/model.py
+      hash: md5
+      md5: 7f59e12002de1570df44d5c095edb8b1
+      size: 383
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 6f3718daefffb7fe27fb08a2b225dc11
+      size: 37
