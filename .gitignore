@@ -26,3 +26,10 @@ secrets/*
 
 # Артефакты обучения
 /models/
+
+# Pytest и покрытие кода
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
