@@ -18,3 +18,12 @@ def scale(values):
     """Масштабирует значения делением на максимальный элемент."""
     biggest = max(values)
     return [v / biggest for v in values]
+
+
+def download_scores():
+    raise ConnectionError("Нет связи с сервером")
+
+
+def average_score():
+    scores = download_scores()
+    return sum(scores) / len(scores)
