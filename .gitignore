@@ -33,3 +33,10 @@ secrets/*
 .coverage.*
 htmlcov/
 coverage.xml
+
+# MLflow
+/mlflow.db
+/mlflow.db-*
+/mlruns/
+/mlartifacts/
+/mlflow.log
