@@ -35,20 +35,24 @@ stages:
       size: 383
     - path: src/circle_classifier/train.py
       hash: md5
-      md5: 352ff1ed9039537f52f2601b3d13efb6
-      size: 1360
+      md5: 6166eeaf6eb8cb730266489e6c30b880
+      size: 2568
     params:
       params.yaml:
         train:
-          hidden: 16
-          lr: 0.01
+          hidden: 32
+          lr: 0.1
           epochs: 200
           seed: 42
     outs:
     - path: models/model.pt
       hash: md5
-      md5: 9a391f8fc30b15d12528673678775bdb
-      size: 2633
+      md5: abc2923d42f00e64662bfc052ecb377e
+      size: 2889
+    - path: models/run_id.txt
+      hash: md5
+      md5: 030ed54f2be7614f85cce8d640e7b5d3
+      size: 33
   evaluate:
     cmd: python src/circle_classifier/evaluate.py
     deps:
@@ -58,8 +62,8 @@ stages:
       size: 16319
     - path: models/model.pt
       hash: md5
-      md5: 9a391f8fc30b15d12528673678775bdb
-      size: 2633
+      md5: abc2923d42f00e64662bfc052ecb377e
+      size: 2889
     - path: src/circle_classifier/evaluate.py
       hash: md5
       md5: ade39756c2f7a45ab9439bb950304dba
@@ -71,5 +75,5 @@ stages:
     outs:
     - path: metrics.json
       hash: md5
-      md5: 6f3718daefffb7fe27fb08a2b225dc11
+      md5: f8d2ceb9acf5d777843b5951b6464027
       size: 37

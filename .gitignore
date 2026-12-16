@@ -43,3 +43,6 @@ coverage.xml
 
 # PyTorch Lightning
 /lightning_logs/
+
+# PyTorch Profiler
+/loop.trace.json
