@@ -1,10 +1,17 @@
+import hashlib
+import os
+import subprocess
 from pathlib import Path
 
+import mlflow
 import pandas as pd
 import torch
 import yaml
 from model import CircleClassifier
 from torch import nn
+
+TRACKING_URI = os.getenv("MLFLOW_TRACKING_URI", "http://127.0.0.1:5000")
+EXPERIMENT_NAME = "circle-classifier"
 
 
 def main() -> None:
@@ -13,7 +20,8 @@ def main() -> None:
 
     torch.manual_seed(params["seed"])
 
-    df = pd.read_csv("data/prepared/train.csv")
+    train_path = Path("data/prepared/train.csv")
+    df = pd.read_csv(train_path)
 
     x = torch.tensor(
         df[["x1", "x2"]].to_numpy(),
@@ -32,32 +40,67 @@ def main() -> None:
         lr=params["lr"],
     )
 
-    model.train()
+    git_commit = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"],
+        text=True,
+    ).strip()
 
-    for epoch in range(params["epochs"]):
-        optimizer.zero_grad()
+    train_data_md5 = hashlib.md5(train_path.read_bytes()).hexdigest()
+    dvc_exp = os.getenv("DVC_EXP_NAME", "workspace")
 
-        logits = model(x)
-        loss = criterion(logits, y)
+    mlflow.set_tracking_uri(TRACKING_URI)
+    mlflow.set_experiment(EXPERIMENT_NAME)
 
-        loss.backward()
-        optimizer.step()
+    with mlflow.start_run() as run:
+        mlflow.log_params(params)
 
-        if (epoch + 1) % 20 == 0:
-            print(f"Epoch {epoch + 1}: loss = {loss.item():.6f}")
+        mlflow.set_tags(
+            {
+                "git_commit": git_commit,
+                "train_data_md5": train_data_md5,
+                "dvc_exp": dvc_exp,
+            }
+        )
 
-    output_dir = Path("models")
-    output_dir.mkdir(parents=True, exist_ok=True)
+        model.train()
 
-    torch.save(
-        {
-            "model_state_dict": model.state_dict(),
-            "hidden": params["hidden"],
-        },
-        output_dir / "model.pt",
-    )
+        for epoch in range(params["epochs"]):
+            optimizer.zero_grad()
 
-    print("Model saved to models/model.pt")
+            logits = model(x)
+            loss = criterion(logits, y)
+
+            loss.backward()
+            optimizer.step()
+
+            mlflow.log_metric("train_loss", loss.item(), step=epoch + 1)
+
+            if (epoch + 1) % 20 == 0:
+                print(f"Epoch {epoch + 1}: loss = {loss.item():.6f}")
+
+        output_dir = Path("models")
+        output_dir.mkdir(parents=True, exist_ok=True)
+
+        model_path = output_dir / "model.pt"
+
+        torch.save(
+            {
+                "model_state_dict": model.state_dict(),
+                "hidden": params["hidden"],
+            },
+            model_path,
+        )
+
+        mlflow.log_artifact(str(model_path))
+
+        run_id = run.info.run_id
+        (output_dir / "run_id.txt").write_text(
+            f"{run_id}\n",
+            encoding="utf-8",
+        )
+
+        print(f"Model saved to {model_path}")
+        print(f"MLflow run ID: {run_id}")
 
 
 if __name__ == "__main__":

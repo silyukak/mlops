@@ -19,6 +19,7 @@ stages:
       - train
     outs:
       - models/model.pt
+      - models/run_id.txt
 
   evaluate:
     cmd: python src/circle_classifier/evaluate.py

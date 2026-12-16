@@ -35,8 +35,8 @@ stages:
       size: 383
     - path: src/circle_classifier/train.py
       hash: md5
-      md5: 352ff1ed9039537f52f2601b3d13efb6
-      size: 1360
+      md5: 6166eeaf6eb8cb730266489e6c30b880
+      size: 2568
     params:
       params.yaml:
         train:
@@ -49,6 +49,10 @@ stages:
       hash: md5
       md5: 9a391f8fc30b15d12528673678775bdb
       size: 2633
+    - path: models/run_id.txt
+      hash: md5
+      md5: 1efd33e20c56edbdf9d781452e6081bf
+      size: 33
   evaluate:
     cmd: python src/circle_classifier/evaluate.py
     deps:
