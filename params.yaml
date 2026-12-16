@@ -3,7 +3,7 @@ prepare:
   seed: 42
 
 train:
-  hidden: 16
-  lr: 0.01
+  hidden: 32
+  lr: 0.1
   epochs: 200
   seed: 42
